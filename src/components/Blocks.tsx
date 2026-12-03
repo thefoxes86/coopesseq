@@ -56,7 +56,7 @@ export function CtaBand() {
       <div className="container-x flex flex-col items-start justify-between gap-6 py-12 md:flex-row md:items-center">
         <div>
           <h2 className="text-2xl font-extrabold text-brand-950 md:text-3xl">Hai bisogno di un servizio su misura?</h2>
-          <p className="mt-2 text-brand-950/80">Contattaci per un sopralluogo gratuito e un preventivo senza impegno.</p>
+          <p className="mt-2 text-brand-950">Contattaci per un sopralluogo gratuito e un preventivo senza impegno.</p>
         </div>
         <div className="flex flex-wrap gap-3">
           <a href={company.phoneHref} className="btn bg-brand-950 text-white hover:bg-brand-800">
@@ -100,7 +100,7 @@ const steps = [
 ]
 
 /** Blocco "come lavoriamo" con immagine laterale. */
-export function HowWeWork({ image = img('teamOffice', 1000, 1100), icon = 'people' }: { image?: string; icon?: IconName }) {
+export function HowWeWork({ image = img('borgoAlley', 1000, 1100), icon = 'people' }: { image?: string; icon?: IconName }) {
   return (
     <section className="bg-sand py-20 md:py-28">
       <div className="container-x grid gap-14 lg:grid-cols-2 lg:items-center">

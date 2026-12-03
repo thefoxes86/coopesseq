@@ -3,21 +3,33 @@
 @theme {
   --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
 
-  /* Colore principale: verde petrolio */
-  --color-brand-50: #eef8f6;
-  --color-brand-100: #d3eee8;
-  --color-brand-200: #a8dccf;
-  --color-brand-500: #1f9c86;
-  --color-brand-600: #12806d;
-  --color-brand-700: #0f6658;
-  --color-brand-800: #0d5248;
-  --color-brand-900: #0a3f38;
-  --color-brand-950: #062a26;
+  /* Colori estratti dal logo Esseq */
+  /* Primario: verde acqua del logo (#29b8c1) */
+  --color-brand-50: #eefafb;
+  --color-brand-100: #d4f2f4;
+  --color-brand-200: #a9e4e8;
+  --color-brand-300: #73d1d7;
+  --color-brand-400: #45c2ca;
+  --color-brand-500: #29b8c1;
+  --color-brand-600: #1f97a0;
+  --color-brand-700: #1b7982;
+  --color-brand-800: #1a626a;
+  --color-brand-900: #18515a;
+  --color-brand-950: #0b343b;
 
-  /* Accento: arancio caldo */
-  --color-accent-400: #ffb15c;
-  --color-accent-500: #f59a3a;
-  --color-accent-600: #e07f1c;
+  /* Secondario: lilla del logo (#c46abc) */
+  --color-accent-50: #faf3f9;
+  --color-accent-100: #f4e5f2;
+  --color-accent-200: #e9cbe5;
+  --color-accent-300: #daa6d4;
+  --color-accent-400: #cd85c6;
+  --color-accent-500: #c46abc;
+  --color-accent-600: #a9519f;
+  --color-accent-700: #8c4183;
+
+  /* Altri colori del logo */
+  --color-sky: #4cb8ec;
+  --color-logo-gray: #7b7979;
 
   --color-ink: #13201e;
   --color-muted: #5b6b68;
@@ -91,10 +103,10 @@ body {
   text-transform: uppercase;
   letter-spacing: 0.06em;
   transition: all 0.2s;
-  background: var(--color-accent-500);
-  color: var(--color-brand-950);
+  background: var(--color-accent-600);
+  color: #fff;
   &:hover {
-    background: var(--color-accent-600);
+    background: var(--color-accent-700);
   }
 }
 
@@ -109,8 +121,8 @@ body {
 
 @utility hero-bg {
   background:
-    radial-gradient(circle at 85% 20%, rgb(245 154 58 / 0.22), transparent 40%),
-    radial-gradient(circle at 10% 90%, rgb(31 156 134 / 0.45), transparent 45%),
+    radial-gradient(circle at 85% 20%, rgb(196 106 188 / 0.28), transparent 40%),
+    radial-gradient(circle at 10% 90%, rgb(41 184 193 / 0.45), transparent 45%),
     linear-gradient(135deg, var(--color-brand-950), var(--color-brand-800));
 }
 
@@ -121,7 +133,11 @@ body {
     line-height: 1.75;
     color: var(--color-muted);
   }
-  & p:first-child {
+  & > blockquote {
+    margin-top: 1.1rem;
+  }
+  & p:first-child,
+  & > blockquote:first-child {
     margin-top: 0;
   }
 }

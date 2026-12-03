@@ -23,7 +23,7 @@ function Partner() {
         title="Una rete che lavora insieme"
         intro="Collaboriamo con enti, cooperative e imprese per offrire servizi di qualità e creare valore sul territorio."
         icon="handshake"
-        image={img('teamOffice', 2000)}
+        image={img('tuscanHills', 2000)}
         crumbs={[{ label: 'Partner' }]}
       />
 

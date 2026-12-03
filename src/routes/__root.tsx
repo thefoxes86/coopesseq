@@ -29,12 +29,12 @@ export const Route = createRootRouteWithContext<MyRouterContext>()({
         content: 'width=device-width, initial-scale=1',
       },
       {
-        title: 'Coop Esseq – Cooperativa sociale di servizi',
+        title: 'Esse Q – Cooperativa sociale di tipo B a Lucca',
       },
       {
         name: 'description',
         content:
-          'Housekeeping, lavanderia, ristorazione, manutenzione del verde e degli immobili: Coop Esseq, cooperativa sociale di servizi integrati.',
+          'Esse Q, cooperativa sociale di tipo B di Lucca: pulizie, lavanderia, ristorazione, verde e manutenzioni, creando opportunità di lavoro per persone con disabilità o fragilità.',
       },
     ],
     links: [

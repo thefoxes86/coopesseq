@@ -19,7 +19,7 @@ function Contatti() {
         title="Parliamo del tuo progetto"
         intro="Scrivici o chiamaci: ti ricontattiamo entro un giorno lavorativo per un sopralluogo o un preventivo."
         icon="mail"
-        image={img('officeCorridor', 2000)}
+        image={img('borgoShops', 2000)}
         crumbs={[{ label: 'Contatti' }]}
       />
 

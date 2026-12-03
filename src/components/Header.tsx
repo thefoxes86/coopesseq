@@ -5,18 +5,14 @@ import { Chevron, Icon } from './Icon'
 
 export function Logo({ light = false }: { light?: boolean }) {
   return (
-    <Link to="/" className="flex items-center gap-2.5 shrink-0" aria-label={`${company.name} – home`}>
-      <span className="grid size-10 place-items-center rounded-xl bg-brand-600 text-white font-bold text-lg shadow-sm">
-        E
-      </span>
-      <span className="leading-tight">
-        <span className={`block font-extrabold tracking-tight text-lg ${light ? 'text-white' : 'text-ink'}`}>
-          Coop Esseq
-        </span>
-        <span className={`block text-[11px] uppercase tracking-[0.14em] ${light ? 'text-white/60' : 'text-muted'}`}>
-          cooperativa sociale
-        </span>
-      </span>
+    <Link to="/" className="flex shrink-0 items-center" aria-label={`${company.name} – home`}>
+      <img
+        src={light ? '/logo-light.svg' : '/logo.svg'}
+        alt={`${company.name} – cooperativa sociale`}
+        width={323}
+        height={485}
+        className={light ? 'h-28 w-auto' : 'h-16 w-auto'}
+      />
     </Link>
   )
 }

@@ -1,5 +1,6 @@
 import { Link, createFileRoute, notFound } from '@tanstack/react-router'
 import { CtaBand, HowWeWork, IconBadge, PageHero, SectionTitle } from '#/components/Blocks'
+import { CheckList, Prose, ReviewBanner } from '#/components/Content'
 import { Arrow, Icon } from '#/components/Icon'
 import { pageImage, sectionCover, sectionGallery } from '#/data/images'
 import { company, findSection, services } from '#/data/site'
@@ -41,10 +42,9 @@ function SectionPage() {
       <section className="py-20 md:py-28">
         <div className="container-x grid gap-14 lg:grid-cols-2 lg:items-center">
           <div>
+            <ReviewBanner note={section.review} />
             <SectionTitle eyebrow={section.eyebrow} title={section.intro} />
-            <div className="prose-body mt-6">
-              {section.body.map((p) => <p key={p}>{p}</p>)}
-            </div>
+            <Prose items={section.body} className="mt-6" />
             <Link to="/contatti" className="btn-accent mt-8">Richiedi informazioni</Link>
           </div>
           <div className="relative">
@@ -62,8 +62,23 @@ function SectionPage() {
         </div>
       </section>
 
+      {/* Approfondimento: punti e dettagli */}
+      {(section.points || section.details) && (
+        <section className="bg-brand-50 py-20 md:py-24">
+          <div className="container-x max-w-5xl">
+            {section.points && (
+              <>
+                {section.pointsTitle && <h2 className="mb-8 text-2xl font-extrabold tracking-tight md:text-3xl">{section.pointsTitle}</h2>}
+                <CheckList items={section.points} wide={section.pointsWide} />
+              </>
+            )}
+            {section.details && <Prose items={section.details} className={section.points ? 'mt-12' : ''} />}
+          </div>
+        </section>
+      )}
+
       {/* Sottopagine con immagini */}
-      <section className="pb-20 md:pb-28">
+      <section className={section.points || section.details ? 'py-20 md:py-28' : 'pb-20 md:pb-28'}>
         <div className="container-x">
           <SectionTitle eyebrow="Approfondisci" title={`I servizi di ${section.title.toLowerCase()}`} />
           <div className={`mt-12 grid gap-6 sm:grid-cols-2 ${section.pages.length === 3 ? 'lg:grid-cols-3' : section.pages.length === 2 ? '' : 'lg:grid-cols-4'}`}>

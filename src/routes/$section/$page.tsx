@@ -1,5 +1,6 @@
 import { Link, createFileRoute, notFound } from '@tanstack/react-router'
 import { CtaBand, HowWeWork, IconBadge, PageHero, SectionTitle } from '#/components/Blocks'
+import { CheckList, Paragraph, Prose, ReviewBanner } from '#/components/Content'
 import { Arrow, Icon } from '#/components/Icon'
 import { img, pageImage, sectionCover, sectionGallery } from '#/data/images'
 import { company, findSection } from '#/data/site'
@@ -43,9 +44,8 @@ function SubPage() {
       <section className="py-16 md:py-20">
         <div className="container-x grid gap-12 lg:grid-cols-[1fr_20rem]">
           <div>
-            <div className="prose-body max-w-3xl">
-              {page.body.map((p) => <p key={p}>{p}</p>)}
-            </div>
+            <ReviewBanner note={page.review} />
+            <Prose items={page.body} className="max-w-3xl" />
 
             <figure className="relative mt-10">
               <img src={pageImage(section.slug, page.slug, 1400, 800)} alt={page.title} className="aspect-[16/9] w-full rounded-3xl object-cover shadow-lg" />
@@ -53,6 +53,7 @@ function SubPage() {
               <figcaption className="mt-3 text-sm text-muted">{section.title} · {page.title} — immagine dimostrativa</figcaption>
             </figure>
 
+            {section.slug !== 'chi-siamo' && (
             <div className="mt-12 grid gap-8 md:grid-cols-2 md:items-center">
               <div className="relative">
                 <img src={gallery[0] ?? sectionCover(section.slug, 800, 600)} alt="" loading="lazy" className="aspect-[4/3] w-full rounded-2xl object-cover" />
@@ -69,6 +70,7 @@ function SubPage() {
                 </Link>
               </div>
             </div>
+            )}
 
             {page.stats && (
               <div className="mt-10 grid grid-cols-2 gap-4 md:grid-cols-3">
@@ -82,29 +84,27 @@ function SubPage() {
             )}
 
             {page.timeline && (
-              <ol className="mt-10 border-l-2 border-brand-100">
+              <ol className="mt-12 border-l-2 border-brand-100">
                 {page.timeline.map((t) => (
-                  <li key={t.year} className="relative pb-8 pl-8 last:pb-0">
-                    <span className="absolute -left-[9px] top-1 size-4 rounded-full border-4 border-white bg-accent-500 ring-2 ring-brand-100" />
-                    <p className="text-xl font-extrabold text-brand-700">{t.year}</p>
-                    <p className="mt-1 text-muted">{t.text}</p>
+                  <li key={t.year} className="relative pb-10 pl-8 last:pb-0">
+                    <span className="absolute -left-[9px] top-1.5 size-4 rounded-full border-4 border-white bg-accent-500 ring-2 ring-brand-100" />
+                    <p className="text-2xl font-extrabold text-brand-700">{t.year}</p>
+                    <div className="prose-body mt-2 max-w-3xl">
+                      {t.items.map((it, i) => <Paragraph key={i} p={it} />)}
+                    </div>
                   </li>
                 ))}
               </ol>
             )}
 
             {page.points && (
-              <ul className="mt-10 grid gap-3 sm:grid-cols-2">
-                {page.points.map((pt) => (
-                  <li key={pt} className="flex items-start gap-3 rounded-xl border border-line p-4">
-                    <span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-accent-500 text-brand-950">
-                      <svg viewBox="0 0 24 24" className="size-3.5" fill="none" stroke="currentColor" strokeWidth={3} strokeLinecap="round" strokeLinejoin="round"><path d="m5 12 5 5 9-10" /></svg>
-                    </span>
-                    <span className="font-medium">{pt}</span>
-                  </li>
-                ))}
-              </ul>
+              <div className="mt-10">
+                {page.pointsTitle && <h2 className="mb-5 text-2xl font-extrabold">{page.pointsTitle}</h2>}
+                <CheckList items={page.points} wide={page.pointsWide} />
+              </div>
             )}
+
+            {page.details && <Prose items={page.details} className="mt-10 max-w-3xl" />}
           </div>
 
           <aside className="space-y-6 lg:sticky lg:top-36 lg:self-start">
@@ -135,7 +135,7 @@ function SubPage() {
         </div>
       </section>
 
-      <HowWeWork image={gallery[1] ?? img('teamOffice', 1000, 1100)} icon={section.icon} />
+      <HowWeWork image={gallery[1] ?? img('borgoAlley', 1000, 1100)} icon={section.icon} />
 
       {siblings.length > 0 && (
         <section className="bg-brand-50 py-20">
